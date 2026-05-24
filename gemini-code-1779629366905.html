@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="si" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Premium Surf Zone Land Sale - Midigama</title>
+    
+    <!-- Icons & Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700&family=Noto+Sans+Sinhala:wght@400;600;700&family=Noto+Sans+Tamil:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* Liquid Glassmorphism Design Tokens */
+        :root[data-theme="dark"] {
+            --bg-glow: radial-gradient(circle at 50% -20%, #1e1b4b, #090d16 70%);
+            --glass-bg: rgba(17, 24, 39, 0.45);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+            --accent: #eab308; /* Luxury Gold */
+            --glow-1: rgba(14, 165, 233, 0.15); /* Surf Blue Glow */
+            --glow-2: rgba(234, 179, 8, 0.1);
+        }
+
+        :root[data-theme="light"] {
+            --bg-glow: radial-gradient(circle at 50% -20%, #e0f2fe, #f9fafb 70%);
+            --glass-bg: rgba(255, 255, 255, 0.65);
+            --glass-border: rgba(0, 0, 0, 0.06);
+            --text-main: #111827;
+            --text-muted: #4b5563;
+            --accent: #b45309;
+            --glow-1: rgba(2, 132, 199, 0.08);
+            --glow-2: rgba(180, 83, 9, 0.05);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0; padding: 0;
+            font-family: 'Plus Jakarta Sans', 'Noto Sans Sinhala', 'Noto Sans Tamil', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: var(--bg-glow);
+            background-attachment: fixed;
+            color: var(--text-main);
+            min-height: 100vh;
+            padding-bottom: 100px;
+            overflow-x: hidden;
+        }
+
+        /* Liquid Organic Background Blobs */
+        .blob {
+            position: fixed;
+            width: 300px; height: 300px;
+            border-radius: 50%;
+            filter: blur(80px);
+            z-index: -1;
+            opacity: 0.6;
+            pointer-events: none;
+            animation: liquid 12s infinite alternate ease-in-out;
+        }
+        .blob-1 { top: 20%; left: -10%; background: var(--glow-1); }
+        .blob-2 { bottom: 15%; right: -10%; background: var(--glow-2); animation-delay: -3s; }
+
+        @keyframes liquid {
+            0% { border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%; transform: translate(0, 0) scale(1); }
+            100% { border-radius: 70% 30% 50% 50% / 50% 60% 40% 60%; transform: translate(30px, 50px) scale(1.2); }
+        }
+
+        /* App-Style Stay Above Glass Header */
+        header {
+            position: fixed; top: 16px; left: 5%; width: 90%;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+            padding: 12px 20px;
+            border-radius: 100px;
+            display: flex; justify-content: space-between; align-items: center;
+            z-index: 1000;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+        }
+
+        .brand { font-weight: 800; font-size: 1.1rem; letter-spacing: -0.5px; display: flex; align-items: center; gap: 6px; }
+        .brand span { color: var(--accent); }
+
+        .header-controls { display: flex; gap: 10px; align-items: center; }
+
+        /* Compact Controls styling */
+        .icon-btn-toggle {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid var(--glass-border);
+            color: var(--text-main);
+            width: 38px; height: 38px;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer; font-size: 0.95rem;
+        }
+
+        .lang-pill-box {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid var(--glass-border);
+            border-radius: 30px; padding: 2px;
+            display: flex; gap: 2px;
+        }
+        .lang-pill {
+            background: transparent; border: none;
+            color: var(--text-muted);
+            padding: 6px 10px; font-size: 0.75rem; font-weight: 700;
+            border-radius: 20px; cursor: pointer;
+        }
+        .lang-pill.active {
+            background: var(--text-main);
+            color: var(--bg-glow);
+        }
+
+        /* Glass Cards Container Structure */
+        main { padding: 95px 16px 20px 16px; display: flex; flex-direction: column; gap: 16px; }
+
+        .glass-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+            border-radius: 24px; padding: 20px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+        }
+
+        /* Hero Image Panel */
+        .hero-banner { padding: 0; overflow: hidden; height: 260px; position: relative; }
+        .hero-banner img { width: 100%; height: 100%; object-fit: cover; }
+        .floating-tag {
+            position: absolute; top: 16px; left: 16px;
+            background: rgba(0,0,0,0.6); backdrop-filter: blur(8px);
+            padding: 6px 14px; border-radius: 100px; font-size: 0.75rem; font-weight: 700; color: #fff;
+            border: 1px solid rgba(255,255,255,0.15);
+        }
+
+        /* Content Typography */
+        h1 { font-size: 1.45rem; font-weight: 800; line-height: 1.3; margin-bottom: 12px; }
+        p.main-desc { font-size: 0.9rem; line-height: 1.6; color: var(--text-muted); }
+        
+        .spec-grid {
+            display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 15px;
+        }
+        .spec-item {
+            background: rgba(255,255,255,0.03); border: 1px solid var(--glass-border);
+            padding: 12px; border-radius: 16px; font-size: 0.8rem;
+        }
+        .spec-item strong { display: block; color: var(--accent); font-size: 0.95rem; margin-bottom: 2px; }
+
+        /* Bullet Features list styling */
+        .features-list { list-style: none; margin-top: 10px; }
+        .features-list li {
+            font-size: 0.88rem; color: var(--text-muted); margin-bottom: 12px;
+            display: flex; gap: 10px; align-items: flex-start; line-height: 1.4;
+        }
+        .features-list li i { color: var(--accent); font-size: 0.95rem; margin-top: 2px; }
+
+        /* Pure Instagram Grid Style Gallery (Image Only) */
+        .insta-gallery {
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 12px;
+        }
+        .insta-pic {
+            aspect-ratio: 1/1; border-radius: 12px; overflow: hidden;
+            border: 1px solid var(--glass-border); cursor: pointer;
+        }
+        .insta-pic img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s; }
+        .insta-pic:active img { transform: scale(0.95); }
+
+        /* Dynamic Map Frame */
+        .map-wrapper { height: 180px; border-radius: 16px; overflow: hidden; border: 1px solid var(--glass-border); margin-top: 10px; }
+
+        /* Liquid Glass Floating Bottom Action Menu (Stay Above Layout) */
+        .bottom-dock {
+            position: fixed; bottom: 20px; left: 5%; width: 90%;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(25px); -webkit-backdrop-filter: blur(25px);
+            padding: 12px 20px; border-radius: 100px;
+            display: flex; justify-content: space-between; align-items: center;
+            z-index: 1000; box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+        }
+
+        .dock-price-segment .price-label { font-size: 0.7rem; text-transform: uppercase; color: var(--accent); font-weight: 700; letter-spacing: 0.5px; }
+        .dock-price-segment .actual-price { font-size: 1.15rem; font-weight: 800; }
+
+        .dock-action-icons { display: flex; gap: 10px; }
+        
+        /* Pure Glass Icon Actions */
+        .icon-action-btn {
+            width: 46px; height: 46px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            text-decoration: none; font-size: 1.15rem; color: #fff;
+            border: 1px solid rgba(255,255,255,0.15);
+            transition: transform 0.2s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        .icon-action-btn:active { transform: scale(0.9); }
+        .btn-phone { background: linear-gradient(135deg, #0284c7, #0ea5e9); }
+        .btn-whatsapp { background: linear-gradient(135deg, #22c55e, #15803d); }
+        .btn-map { background: linear-gradient(135deg, #ec4899, #f43f5e); }
+
+        /* Fullscreen Lightbox Modal */
+        .modal-view {
+            display: none; position: fixed; z-index: 2000; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(5, 7, 12, 0.95); backdrop-filter: blur(10px); justify-content: center; align-items: center;
+        }
+        .modal-view img { max-width: 92%; max-height: 80vh; border-radius: 16px; border: 1px solid rgba(255,255,255,0.1); }
+
+        /* Micro Interactions */
+        .reveal { opacity: 0; transform: translateY(15px); animation: showCard 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        @keyframes showCard { to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+
+    <!-- Liquid Background System -->
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+
+    <!-- App Header Top Stay Above -->
+    <header>
+        <div class="brand"><i class="fa-solid fa-cloud-sun"></i> BANYAN<span>.</span></div>
+        <div class="header-controls">
+            <!-- Glass Theme Switch Component -->
+            <button class="icon-btn-toggle" onclick="switchThemeEngine()" id="themeSwitcher"><i class="fa-solid fa-sun"></i></button>
+            
+            <!-- Dynamic Trilingual Controller -->
+            <div class="lang-pill-box">
+                <button class="lang-pill active" onclick="setLang('si', this)">SI</button>
+                <button class="lang-pill" onclick="setLang('en', this)">EN</button>
+                <button class="lang-pill" onclick="setLang('ta', this)">TA</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Native Mobile Scroller Content -->
+    <main>
+        <!-- Hero Media Canvas -->
+        <div class="glass-card hero-banner reveal">
+            <span class="floating-tag" data-key="tag_surf">🏄‍♂️ SURF ZONE</span>
+            <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=800&q=80" alt="Surf Coast Line View" onclick="viewImage(this.src)">
+        </div>
+
+        <!-- Typography Land Details Frame -->
+        <div class="glass-card reveal" style="animation-delay: 0.1s;">
+            <h1 id="content-title">වැලිගම මිදිගම සර්ෆ් කලාපයෙන් සුපිරි ඉඩමක්</h1>
+            <p class="main-desc" id="content-desc">සංචාරක ආකර්ෂණය ඉහළින්ම ඇති වැලිගම මිදිගම සර්ෆ් කලාපයෙන් පර්චස් 11.5ක අගනා බිම් කොටසක් වහාම විකිණීමට ඇත. විදේශිකයන් ඉලක්ක කරගත් සුඛෝපභෝගී විලා එකක්, සංචාරක නිකේතනයක් හෝ හොම්ස්ටේ ව්‍යාපෘතියක් සඳහා කියාපු තැනක්.</p>
+            
+            <!-- Quick Core Matrix Metrics -->
+            <div class="spec-grid">
+                <div class="spec-item"><strong id="spec-perch">ပရ‍්චස‍් 11.5</strong><span data-key="lbl_extent">මුළු බිම් ප්‍රමාණය</span></div>
+                <div class="spec-item"><strong id="spec-rate">ලක්ෂ 22</strong><span data-key="lbl_rate">පර්චසයක මිල</span></div>
+            </div>
+        </div>
+
+        <!-- Specifications & Bullets Block -->
+        <div class="glass-card reveal" style="animation-delay: 0.2s;">
+            <h3 style="font-size: 1.05rem; margin-bottom: 12px; font-weight:700;" data-key="sec_specs"><i class="fa-solid fa-list-check" style="color:var(--accent); margin-right:6px;"></i>ඉඩමේ විශේෂතා (Specifications)</h3>
+            <ul class="features-list" id="bullets-box">
+                <!-- Swapped dynamic text injection vector lists -->
+            </ul>
+        </div>
+
+        <!-- Image Gallery Canvas (Pure Media Stream Grid Like Instagram) -->
+        <div class="glass-card reveal" style="padding: 10px 0; animation-delay: 0.3s;">
+            <h3 style="font-size: 1.05rem; margin: 0 20px 10px 20px; font-weight:700;" data-key="sec_gal"><i class="fa-solid fa-images" style="color:var(--accent); margin-right:6px;"></i>ඡායාරූප (Gallery)</h3>
+            <div class="insta-gallery">
+                <div class="insta-pic"><img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=500&q=80" onclick="viewImage(this.src)"></div>
+                <div class="insta-pic"><img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=500&q=80" onclick="viewImage(this.src)"></div>
+                <div class="insta-pic"><img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=500&q=80" onclick="viewImage(this.src)"></div>
+            </div>
+        </div>
+
+        <!-- Map Matrix Embed Block -->
+        <div class="glass-card reveal" style="animation-delay: 0.4s;">
+            <h3 style="font-size: 1.05rem; font-weight:700;" data-key="sec_map"><i class="fa-solid fa-map-pinned" style="color:var(--accent); margin-right:6px;"></i>භූගෝලීය පිහිටීම (Location)</h3>
+            <div class="map-wrapper">
+                <iframe src="https://maps.google.com/maps?q=5.963806,80.402889&z=15&output=embed" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+        </div>
+    </main>
+
+    <!-- Liquid Glass Floating Active Dock Stay Above -->
+    <div class="bottom-dock">
+        <div class="dock-price-segment">
+            <div class="price-label" data-key="lbl_tot">සම්පූර්ණ මිල</div>
+            <div class="actual-price" id="dock-total">රු. ලක්ෂ 253</div>
+        </div>
+        <div class="dock-action-icons">
+            <!-- Icon Based Quick Action Launchers mapped to 0710355490 -->
+            <a href="tel:0710355490" class="icon-action-btn btn-phone"><i class="fa-solid fa-phone"></i></a>
+            <a href="https://wa.me/94710355490?text=Hi,%20I'm%20interested%20in%20your%2011.5%20perch%20land%20for%20sale%20in%20Midigama." target="_blank" class="icon-action-btn btn-whatsapp"><i class="fa-brands fa-whatsapp"></i></a>
+            <a href="https://maps.google.com/maps?q=5.963806,80.402889" target="_blank" class="icon-action-btn btn-map"><i class="fa-solid fa-location-arrow"></i></a>
+        </div>
+    </div>
+
+    <!-- Immersive Lightbox Modal Container -->
+    <div id="lightbox" class="modal-view" onclick="this.style.display='none'">
+        <img id="lightbox-img" src="" alt="Expanded View Canvas">
+    </div>
+
+    <!-- Translation Framework & UI Logic System Scripts -->
+    <script>
+        const localizationMatrix = {
+            si: {
+                tag_surf: "🏄‍♂️ සර්ෆ් කලාපය",
+                title: "වැලිගම මිදිගම සර්ෆ් කලාපයෙන් සුපිරි ඉඩමක් විකිණීමට ඇත",
+                desc: "සංචාරක ආකර්ෂණය ඉහළින්ම ඇති වැලිගම මිදිගම සර්ෆ් කලාපයෙන් පර්චස් 11.5ක අගනා බිම් කොටසක් වහාම විකිණීමට ඇත. විදේශිකයන් ඉලක්ක කරගත් සුඛෝපභෝගී විලා එකක්, සංචාරක නිකේතනයක් හෝ හොම්ස්ටේ ව්‍යාපෘතියක් සඳහා කියාපු තැනක්.",
+                perch: "පර්චස් 11.5", rate: "ලක්ෂ 22 (පර්චසය)", total: "ලක්ෂ 253",
+                lbl_extent: "මුළු බිම් ප්‍රමාණය", lbl_rate: "පර්චසයක මිල", lbl_tot: "සම්පූර්ණ මිල",
+                sec_specs: "<i class='fa-solid fa-list-check' style='color:var(--accent); margin-right:6px;'></i>ඉඩමේ විශේෂතා",
+                sec_gal: "<i class='fa-solid fa-images' style='color:var(--accent); margin-right:6px;'></i>ඡායාරූප (Gallery)",
+                sec_map: "<i class='fa-solid fa-map-pinned' style='color:var(--accent); margin-right:6px;'></i>භූගෝලීය පිහිටීම",
+                bullets: [
+                    "මිදිගම සර්ෆ් වෙරළ තීරයට විනාඩි 2ක ඇවිදින දුරින් පිහිටීම.",
+                    "වැලිගම බොක්ක සහ සංචාරක පුරවරයට විනාඩි 5ක ධාවන දුර.",
+                    "ප්‍රධාන කාපට් මාර්ගයට සහ මිදිගම දුම්රිය ස්ථානයට ඉතා ආසන්නයි.",
+                    "නල ජලය සහ ස්ථාවර විදුලි රැහැන් පද්ධති සක්‍රීයව ඇත.",
+                    "නිරවුල් සහ පිරිසිදු සින්නක්කර ඔප්පු (සෘජු විකුණුම්කරු)."
+                ]
+            },
+            en: {
+                tag_surf: "🏄‍♂️ SURF ZONE",
+                title: "Premium Surf Zone Land for Sale in Midigama, Weligama",
+                desc: "A highly valuable 11.5-perch elevated commercial land parcel located in the heart of the Midigama surfing hub. Highly ideal for building a luxury boutique villa, guest house, or high-ROI surf stay development project.",
+                perch: "11.5 Perches", rate: "LKR 2.2 Million", total: "LKR 25.3 Mn",
+                lbl_extent: "Total Extent", lbl_rate: "Price Per Perch", lbl_tot: "Total Valuation",
+                sec_specs: "<i class='fa-solid fa-list-check' style='color:var(--accent); margin-right:6px;'></i>Property Specifications",
+                sec_gal: "<i class='fa-solid fa-images' style='color:var(--accent); margin-right:6px;'></i>Photo Stream Gallery",
+                sec_map: "<i class='fa-solid fa-map-pinned' style='color:var(--accent); margin-right:6px;'></i>Geographic Location Matrix",
+                bullets: [
+                    "Just a 2-minute short stroll to the world-renowned Midigama Surf Beach Break.",
+                    "Under 5 minutes driving distance to Weligama Bay beachfront tourist strip.",
+                    "Immediate proximity orientation to the main coastal highway and Midigama Railway station.",
+                    "Mainline commercial water infrastructure and steady electricity networks connected on-site.",
+                    "Absolute clear freehold titles for straightforward fast ownership transfer."
+                ]
+            },
+            ta: {
+                tag_surf: "🏄‍♂️ சர்ப் வலயம்",
+                title: "மிதிகம சர்ப் வலயத்தில் பிரீமியம் காணி உடனடியாக விற்பனைக்கு",
+                desc: "வெலிகம, மிதிகம சுற்றுலா மற்றும் சர்ஃபிங் வலயத்தில் உள்ள 11.5 பர்சஸ் அளவுள்ள மிக மதிப்புமிக்க காணி உடனடியாக விற்பனைக்கு உண்டு. வில்லா அல்லது சொகுசு விடுதி அமைக்க மிகவும் சிறந்தது.",
+                perch: "11.5 பர்சஸ்", rate: "22 லட்சம் (பர்சஸ்)", total: "25.3 மில்லியன்",
+                lbl_extent: "மொத்த பரப்பு", lbl_rate: "பர்சஸ் விலை", lbl_tot: "மொத்த மதிப்பு",
+                sec_specs: "<i class='fa-solid fa-list-check' style='color:var(--accent); margin-right:6px;'></i>காணியின் சிறப்பம்சங்கள்",
+                sec_gal: "<i class='fa-solid fa-images' style='color:var(--accent); margin-right:6px;'></i>புகைப்படங்கள்",
+                sec_map: "<i class='fa-solid fa-map-pinned' style='color:var(--accent); margin-right:6px;'></i>வரைபடம் (Location)",
+                bullets: [
+                    "மிதிகம சர்ப் கடற்கரைக்கு வெறும் 2 நிமிட நடைதூரம்.",
+                    "வெலிகம நகரத்திற்கும் கடற்கரைக்கும் 5 நிமிட பயண தூரம்.",
+                    "பிரதான வீதி மற்றும் மிதிகம புகையிரத நிலையத்திற்கு மிக அருகில்.",
+                    "குடிநீர் மற்றும் மின்சார வசதிகள் ஏற்கனவே இணைக்கப்பட்டுள்ளன.",
+                    "உடனடி உரிமை மாற்றத்திற்கான தெளிவான சின்னாக்கற உறுதிப்பத்திரங்கள்."
+                ]
+            }
+        };
+
+        // Execution Controller for Content Rendering Engine
+        function setLang(lang, element) {
+            // Update Toggle State Active classes UI 
+            document.querySelectorAll('.lang-pill').forEach(btn => btn.classList.remove('active'));
+            if(element) element.classList.add('active');
+
+            const dataset = localizationMatrix[lang];
+            
+            // Text Nodes mapping
+            document.getElementById('content-title').innerText = dataset.title;
+            document.getElementById('content-desc').innerHTML = dataset.desc;
+            document.getElementById('spec-perch').innerText = dataset.perch;
+            document.getElementById('spec-rate').innerText = dataset.rate;
+            document.getElementById('dock-total').innerText = dataset.total;
+
+            // Global Data Keys attributes translation iterations
+            document.querySelectorAll('[data-key]').forEach(el => {
+                const key = el.getAttribute('data-key');
+                if(dataset[key]) el.innerHTML = dataset[key];
+            });
+
+            // Injection point for specification bullet layout elements
+            const listContainer = document.getElementById('bullets-box');
+            listContainer.innerHTML = '';
+            dataset.bullets.forEach(bulletText => {
+                const li = document.createElement('li');
+                li.innerHTML = `<i class="fa-solid fa-circle-check"></i> <span>${bulletText}</span>`;
+                listContainer.appendChild(li);
+            });
+        }
+
+        // Immersive Image Modal Open Controller Logic
+        function viewImage(source) {
+            const lb = document.getElementById('lightbox');
+            document.getElementById('lightbox-img').src = source;
+            lb.style.display = 'flex';
+        }
+
+        // Dual Engine Theme Switch System Controller
+        function switchThemeEngine() {
+            const html = document.documentElement;
+            const themeIcon = document.querySelector('#themeSwitcher i');
+            
+            if (html.getAttribute('data-theme') === 'dark') {
+                html.setAttribute('data-theme', 'light');
+                themeIcon.className = 'fa-solid fa-moon';
+            } else {
+                html.setAttribute('data-theme', 'dark');
+                themeIcon.className = 'fa-solid fa-sun';
+            }
+        }
+
+        // Default Inicialization Parameters (Sinhala Core Run)
+        document.addEventListener("DOMContentLoaded", () => {
+            setLang('si', document.querySelector('.lang-pill-box button'));
+        });
+    </script>
+</body>
+</html>
